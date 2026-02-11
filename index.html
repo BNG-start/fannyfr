@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Fanny, la Best ! ❤️</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bgVideo">
+            <source src="background-video.mp4" type="video/mp4">
+            <source src="background-video.mov" type="video/quicktime">
+            Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <div class="video-fallback-image" style="background-image: url('fallback-background.png');"></div>
+    </div>
+
+    <div class="content-overlay">
+        <h1 class="main-title slide-in">Fanny la best</h1>
+        
+        <p id="typewriter-text" class="paragraph"></p>
+
+        <img src="dancing-gif.gif" alt="GIF qui danse" class="dancing-gif">
+
+        <a href="gang.html" class="btn-gang">Côté Gang 🕶️</a>
+    </div>
+
+    <audio loop id="backgroundMusic">
+        <source src="background-music.mp3" type="audio/mp3">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

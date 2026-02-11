@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fanny la Gang ! 🕶️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* IMPORTANT : On met le fond en transparent pour laisser voir la vidéo */
+        body, html {
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            background-color: transparent; 
+        }
+
+        /* --- Conteneur Vidéo --- */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Derrière tout le contenu */
+            background-color: #000; /* Fond de secours si la vidéo bug */
+        }
+
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.5); /* Sombre pour lire le texte */
+        }
+
+        /* --- Superposition du Contenu --- */
+        .content-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            pointer-events: none;
+        }
+
+        .main-title, .paragraph, .gang-gif, .btn-back {
+            pointer-events: auto;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            color: #ef233c; 
+            text-shadow: 0 0 20px rgba(239, 35, 60, 0.6);
+            margin-bottom: 20px;
+        }
+
+        /* --- La Lettre (Auto-ajustable) --- */
+        .paragraph {
+            font-size: clamp(0.95rem, 4vw, 1.2rem);
+            width: 100%;
+            max-width: 450px;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.7); 
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ef233c;
+            text-align: left;
+            backdrop-filter: blur(8px);
+            /* Sécurité pour le texte long */
+            max-height: 55vh; 
+            overflow-y: auto; 
+            margin-bottom: 60px;
+        }
+
+        /* --- GIF et Bouton --- */
+        .gang-gif {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: clamp(110px, 22vw, 180px);
+            height: auto;
+            z-index: 5;
+        }
+
+        .btn-back {
+            position: absolute;
+            bottom: 30px;
+            right: 20px;
+            background: #ef233c;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 15;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 600px) {
+            .paragraph { width: 95%; margin-bottom: 100px; }
+            .gang-gif { width: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bgVideo">
+            <source src="background-video1.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="content-overlay">
+        <h1 class="main-title">Fanny la Gang</h1>
+        
+        <div class="paragraph">
+            Alors oui, Fanny est un ange... mais attention au revers de la médaille ! 🕶️ <br><br>
+            Sous cette gentillesse se cache une femme qui a du répondant. On ne lui marche pas sur les pieds impunément. Si tu cherches les problèmes, elle ne va pas juste discuter... soit elle va te "biama" (et crois-moi, tu ne veux pas voir ça), soit elle t'escorte direct au poste de police ! <br><br>
+            C'est ça qu'on aime : une main de fer dans un gant de velours. Respecte le gang, respecte la reine. ❤️
+        </div>
+
+        <img src="gang-gif.gif" alt="GIF Gang" class="gang-gif">
+        <a href="bad.html" class="btn-back">Côté Baddy ✨</a>
+    </div>
+
+    <script>
+        // Dès que l'utilisateur clique, on active le son
+        document.body.addEventListener('click', () => {
+            const video = document.getElementById('bgVideo');
+            if (video) {
+                video.muted = false;
+                video.play();
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>

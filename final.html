@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour toi, Fanny ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            /* Utilisation de ton image fin.png */
+            background: url('fin.png') no-repeat center center fixed;
+            background-size: cover;
+            background-color: #000; /* Fond noir en attendant le chargement */
+        }
+
+        /* Voile sombre pour faire ressortir le texte blanc */
+        .overlay-dim {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .content-overlay {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.2rem, 9vw, 4.5rem);
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .paragraph {
+            font-size: clamp(1rem, 4vw, 1.25rem);
+            width: 100%;
+            max-width: 480px;
+            line-height: 1.7;
+            background: rgba(0, 0, 0, 0.6); /* Fond semi-transparent plus sombre */
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: left;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-height: 60vh;
+            overflow-y: auto;
+            margin-bottom: 40px;
+        }
+
+        /* --- Bouton Revoir la Best (Caché au début) --- */
+        #btn-restart {
+            padding: 12px 25px;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            /* État invisible */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        /* Animation d'apparition */
+        #btn-restart.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #btn-restart:hover {
+            transform: scale(1.1);
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 600px) {
+            .paragraph { width: 95%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay-dim"></div>
+
+    <div class="content-overlay">
+        <h1 class="main-title">Fanny, mon amie lointaine</h1>
+        
+        <div class="paragraph">
+            On ne s'est jamais vus "en vrai", nos regards ne se sont croisés qu'à travers des écrans, et pourtant... ton amitié m'est devenue précieuse. 🌍✨ <br><br>
+            C'est fou comme le feeling ne dépend pas de la proximité physique. Tu es cette présence constante, cette personne avec qui tout est fluide, drôle et authentique malgré les kilomètres qui nous séparent. <br><br>
+            Merci d'être cette amie incroyable, de partager ton énergie et ta lumière avec moi. Peu importe la distance, sache que j'apprécie énormément la personne que tu es. Cette petite aventure digitale n'est que le début ! ❤️
+        </div>
+
+        <a href="index.html" id="btn-restart">Revoir la Best 🌸</a>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            const restartBtn = document.getElementById('btn-restart');
+            
+            // Apparition après 15 secondes
+            setTimeout(() => {
+                restartBtn.classList.add('show');
+            }, 15000);
+        });
+    </script>
+
+</body>
+</html>
