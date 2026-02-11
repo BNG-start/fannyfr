@@ -48,20 +48,6 @@ body, html {
     display: block;
 }
 
-.video-background::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('fallback-background.png');
-    background-size: cover;
-    background-position: center;
-    filter: blur(30px) brightness(0.3);
-    z-index: 1; 
-}
-
 /* --- Superposition du Contenu --- */
 .content-overlay {
     position: relative;
@@ -75,11 +61,12 @@ body, html {
     padding: 20px;
     text-align: center;
     color: var(--text-color);
-    pointer-events: none;
+    pointer-events: none; 
 }
 
+/* Activation des clics sur les éléments interactifs */
 .main-title, .paragraph, .dancing-gif, .btn-gang {
-    pointer-events: auto;
+    pointer-events: auto !important;
 }
 
 /* --- Titre Principal --- */
@@ -99,7 +86,7 @@ body, html {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- Paragraphe (Correction pour ne pas être caché) --- */
+/* --- Paragraphe --- */
 .paragraph {
     font-size: clamp(1rem, 4.2vw, 1.25rem);
     width: 100%;
@@ -110,12 +97,12 @@ body, html {
     padding: 25px;
     border-radius: 20px;
     backdrop-filter: blur(10px);
-    margin-bottom: 60px; /* Augmenté pour laisser de la place au GIF en dessous */
+    margin-bottom: 60px;
     min-height: 180px; 
     border-left: 4px solid var(--primary-love);
     text-align: left;
     position: relative;
-    z-index: 11; /* Priorité sur le GIF */
+    z-index: 11; 
 }
 
 /* --- GIF qui danse --- */
@@ -123,16 +110,16 @@ body, html {
     position: absolute;
     bottom: 15px;
     left: 15px;
-    width: clamp(110px, 22vw, 180px); /* Légèrement réduit pour libérer de l'espace */
+    width: clamp(100px, 20vw, 160px); 
     height: auto;
     filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
     opacity: 0;
     animation: fadeInScale 0.8s ease-out forwards;
     animation-delay: 1.5s; 
-    z-index: 5; /* Passe derrière le texte si collision */
+    z-index: 5; 
 }
 
-/* --- BOUTON GANG --- */
+/* --- BOUTON GANG (FIXÉ : PLUS D'ANIMATION ET VISIBILITÉ FORCÉE) --- */
 .btn-gang {
     position: absolute;
     bottom: 30px;
@@ -140,22 +127,24 @@ body, html {
     background: var(--primary-love);
     color: white;
     text-decoration: none;
-    padding: 12px 20px;
+    padding: 12px 22px;
     border-radius: 50px;
     font-weight: bold;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    font-size: 0.95rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
     transition: all 0.3s ease;
-    border: 2px solid rgba(255,255,255,0.2);
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 2s;
-    z-index: 12;
+    border: 2px solid rgba(255,255,255,0.3);
+    
+    /* MODIFICATIONS ICI */
+    opacity: 1 !important; /* On force l'opacité sans attendre l'animation */
+    z-index: 9999 !important; /* On le met tout devant pour éviter qu'une div invisible le cache */
+    display: inline-block;
 }
 
 .btn-gang:hover {
     transform: scale(1.1);
     background: #ff1a43;
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
 }
 
 @keyframes fadeInScale {
@@ -165,766 +154,20 @@ body, html {
 
 /* --- Responsive Mobile --- */
 @media (max-width: 600px) {
-    .video-background video {
-        object-fit: cover; 
-    }
     .paragraph {
-        max-width: 90%;
-        min-height: 200px;
-        margin-bottom: 100px; /* Espace vital sur petit écran */
+        max-width: 92%;
+        margin-bottom: 120px; 
     }
     .btn-gang {
-        bottom: 15px;
-        right: 15px;
-        padding: 10px 15px;
-        font-size: 0.8rem;
+        bottom: 30px; /* Un peu plus haut sur mobile pour être sûr */
+        right: 20px;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+        /* Sécurité pour iPhone récents */
+        margin-bottom: env(safe-area-inset-bottom);
     }
     .dancing-gif {
-        width: 120px; /* Taille optimale pour ne pas gêner la lecture */
-        bottom: 10px;
-        left: 10px;
-    }
-}/* --- Variables et Reset --- */
-:root {
-    --text-color: #fff;
-    --shadow-color: rgba(0, 0, 0, 0.6);
-    --primary-love: #ff4d6d;
-    --gang-color: #2b2d42;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body, html {
-    height: 100%;
-    width: 100%;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    overflow: hidden;
-    position: relative;
-    background-color: transparent; 
-}
-
-/* --- Vidéo de fond --- */
-.video-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: -1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #000;
-}
-
-.video-background video {
-    height: 100%;
-    width: 100%;
-    object-fit: cover; 
-    position: absolute;
-    top: 0;
-    left: 0;
-    filter: brightness(0.6) blur(0px); 
-    z-index: 2;
-    display: block;
-}
-
-.video-background::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('fallback-background.png');
-    background-size: cover;
-    background-position: center;
-    filter: blur(30px) brightness(0.3);
-    z-index: 1; 
-}
-
-/* --- Superposition du Contenu --- */
-.content-overlay {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    width: 100%;
-    padding: 20px;
-    text-align: center;
-    color: var(--text-color);
-    pointer-events: none;
-}
-
-.main-title, .paragraph, .dancing-gif, .btn-gang {
-    pointer-events: auto;
-}
-
-/* --- Titre Principal --- */
-.main-title {
-    font-family: 'Dancing Script', cursive;
-    font-size: clamp(3rem, 12vw, 6rem);
-    font-weight: 700;
-    text-shadow: 4px 4px 10px var(--shadow-color);
-    margin-bottom: 20px;
-    opacity: 0;
-    animation: slideInFromTop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    animation-delay: 0.5s;
-}
-
-@keyframes slideInFromTop {
-    from { opacity: 0; transform: translateY(-50px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* --- Paragraphe (Correction pour ne pas être caché) --- */
-.paragraph {
-    font-size: clamp(1rem, 4.2vw, 1.25rem);
-    width: 100%;
-    max-width: 420px;
-    line-height: 1.6;
-    text-shadow: 2px 2px 5px var(--shadow-color);
-    background: rgba(0, 0, 0, 0.45);
-    padding: 25px;
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    margin-bottom: 60px; /* Augmenté pour laisser de la place au GIF en dessous */
-    min-height: 180px; 
-    border-left: 4px solid var(--primary-love);
-    text-align: left;
-    position: relative;
-    z-index: 11; /* Priorité sur le GIF */
-}
-
-/* --- GIF qui danse --- */
-.dancing-gif {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
-    width: clamp(110px, 22vw, 180px); /* Légèrement réduit pour libérer de l'espace */
-    height: auto;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 1.5s; 
-    z-index: 5; /* Passe derrière le texte si collision */
-}
-
-/* --- BOUTON GANG --- */
-.btn-gang {
-    position: absolute;
-    bottom: 30px;
-    right: 20px;
-    background: var(--primary-love);
-    color: white;
-    text-decoration: none;
-    padding: 12px 20px;
-    border-radius: 50px;
-    font-weight: bold;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    transition: all 0.3s ease;
-    border: 2px solid rgba(255,255,255,0.2);
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 2s;
-    z-index: 12;
-}
-
-.btn-gang:hover {
-    transform: scale(1.1);
-    background: #ff1a43;
-}
-
-@keyframes fadeInScale {
-    from { opacity: 0; transform: scale(0.5); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* --- Responsive Mobile --- */
-@media (max-width: 600px) {
-    .video-background video {
-        object-fit: cover; 
-    }
-    .paragraph {
-        max-width: 90%;
-        min-height: 200px;
-        margin-bottom: 100px; /* Espace vital sur petit écran */
-    }
-    .btn-gang {
-        bottom: 15px;
-        right: 15px;
-        padding: 10px 15px;
-        font-size: 0.8rem;
-    }
-    .dancing-gif {
-        width: 120px; /* Taille optimale pour ne pas gêner la lecture */
-        bottom: 10px;
-        left: 10px;
-    }
-}/* --- Variables et Reset --- */
-:root {
-    --text-color: #fff;
-    --shadow-color: rgba(0, 0, 0, 0.6);
-    --primary-love: #ff4d6d;
-    --gang-color: #2b2d42;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body, html {
-    height: 100%;
-    width: 100%;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    overflow: hidden;
-    position: relative;
-    background-color: transparent; 
-}
-
-/* --- Vidéo de fond --- */
-.video-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: -1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #000;
-}
-
-.video-background video {
-    height: 100%;
-    width: 100%;
-    object-fit: cover; 
-    position: absolute;
-    top: 0;
-    left: 0;
-    filter: brightness(0.6) blur(0px); 
-    z-index: 2;
-    display: block;
-}
-
-.video-background::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('fallback-background.png');
-    background-size: cover;
-    background-position: center;
-    filter: blur(30px) brightness(0.3);
-    z-index: 1; 
-}
-
-/* --- Superposition du Contenu --- */
-.content-overlay {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    width: 100%;
-    padding: 20px;
-    text-align: center;
-    color: var(--text-color);
-    pointer-events: none;
-}
-
-.main-title, .paragraph, .dancing-gif, .btn-gang {
-    pointer-events: auto;
-}
-
-/* --- Titre Principal --- */
-.main-title {
-    font-family: 'Dancing Script', cursive;
-    font-size: clamp(3rem, 12vw, 6rem);
-    font-weight: 700;
-    text-shadow: 4px 4px 10px var(--shadow-color);
-    margin-bottom: 20px;
-    opacity: 0;
-    animation: slideInFromTop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    animation-delay: 0.5s;
-}
-
-@keyframes slideInFromTop {
-    from { opacity: 0; transform: translateY(-50px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* --- Paragraphe (Correction pour ne pas être caché) --- */
-.paragraph {
-    font-size: clamp(1rem, 4.2vw, 1.25rem);
-    width: 100%;
-    max-width: 420px;
-    line-height: 1.6;
-    text-shadow: 2px 2px 5px var(--shadow-color);
-    background: rgba(0, 0, 0, 0.45);
-    padding: 25px;
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    margin-bottom: 60px; /* Augmenté pour laisser de la place au GIF en dessous */
-    min-height: 180px; 
-    border-left: 4px solid var(--primary-love);
-    text-align: left;
-    position: relative;
-    z-index: 11; /* Priorité sur le GIF */
-}
-
-/* --- GIF qui danse --- */
-.dancing-gif {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
-    width: clamp(110px, 22vw, 180px); /* Légèrement réduit pour libérer de l'espace */
-    height: auto;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 1.5s; 
-    z-index: 5; /* Passe derrière le texte si collision */
-}
-
-/* --- BOUTON GANG --- */
-.btn-gang {
-    position: absolute;
-    bottom: 30px;
-    right: 20px;
-    background: var(--primary-love);
-    color: white;
-    text-decoration: none;
-    padding: 12px 20px;
-    border-radius: 50px;
-    font-weight: bold;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    transition: all 0.3s ease;
-    border: 2px solid rgba(255,255,255,0.2);
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 2s;
-    z-index: 12;
-}
-
-.btn-gang:hover {
-    transform: scale(1.1);
-    background: #ff1a43;
-}
-
-@keyframes fadeInScale {
-    from { opacity: 0; transform: scale(0.5); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* --- Responsive Mobile --- */
-@media (max-width: 600px) {
-    .video-background video {
-        object-fit: cover; 
-    }
-    .paragraph {
-        max-width: 90%;
-        min-height: 200px;
-        margin-bottom: 100px; /* Espace vital sur petit écran */
-    }
-    .btn-gang {
-        bottom: 15px;
-        right: 15px;
-        padding: 10px 15px;
-        font-size: 0.8rem;
-    }
-    .dancing-gif {
-        width: 120px; /* Taille optimale pour ne pas gêner la lecture */
-        bottom: 10px;
-        left: 10px;
-    }
-}/* --- Variables et Reset --- */
-:root {
-    --text-color: #fff;
-    --shadow-color: rgba(0, 0, 0, 0.6);
-    --primary-love: #ff4d6d;
-    --gang-color: #2b2d42;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body, html {
-    height: 100%;
-    width: 100%;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    overflow: hidden;
-    position: relative;
-    background-color: transparent; 
-}
-
-/* --- Vidéo de fond --- */
-.video-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: -1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #000;
-}
-
-.video-background video {
-    height: 100%;
-    width: 100%;
-    object-fit: cover; 
-    position: absolute;
-    top: 0;
-    left: 0;
-    filter: brightness(0.6) blur(0px); 
-    z-index: 2;
-    display: block;
-}
-
-.video-background::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('fallback-background.png');
-    background-size: cover;
-    background-position: center;
-    filter: blur(30px) brightness(0.3);
-    z-index: 1; 
-}
-
-/* --- Superposition du Contenu --- */
-.content-overlay {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    width: 100%;
-    padding: 20px;
-    text-align: center;
-    color: var(--text-color);
-    pointer-events: none;
-}
-
-.main-title, .paragraph, .dancing-gif, .btn-gang {
-    pointer-events: auto;
-}
-
-/* --- Titre Principal --- */
-.main-title {
-    font-family: 'Dancing Script', cursive;
-    font-size: clamp(3rem, 12vw, 6rem);
-    font-weight: 700;
-    text-shadow: 4px 4px 10px var(--shadow-color);
-    margin-bottom: 20px;
-    opacity: 0;
-    animation: slideInFromTop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    animation-delay: 0.5s;
-}
-
-@keyframes slideInFromTop {
-    from { opacity: 0; transform: translateY(-50px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* --- Paragraphe (Correction pour ne pas être caché) --- */
-.paragraph {
-    font-size: clamp(1rem, 4.2vw, 1.25rem);
-    width: 100%;
-    max-width: 420px;
-    line-height: 1.6;
-    text-shadow: 2px 2px 5px var(--shadow-color);
-    background: rgba(0, 0, 0, 0.45);
-    padding: 25px;
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    margin-bottom: 60px; /* Augmenté pour laisser de la place au GIF en dessous */
-    min-height: 180px; 
-    border-left: 4px solid var(--primary-love);
-    text-align: left;
-    position: relative;
-    z-index: 11; /* Priorité sur le GIF */
-}
-
-/* --- GIF qui danse --- */
-.dancing-gif {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
-    width: clamp(110px, 22vw, 180px); /* Légèrement réduit pour libérer de l'espace */
-    height: auto;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 1.5s; 
-    z-index: 5; /* Passe derrière le texte si collision */
-}
-
-/* --- BOUTON GANG --- */
-.btn-gang {
-    position: absolute;
-    bottom: 30px;
-    right: 20px;
-    background: var(--primary-love);
-    color: white;
-    text-decoration: none;
-    padding: 12px 20px;
-    border-radius: 50px;
-    font-weight: bold;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    transition: all 0.3s ease;
-    border: 2px solid rgba(255,255,255,0.2);
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 2s;
-    z-index: 12;
-}
-
-.btn-gang:hover {
-    transform: scale(1.1);
-    background: #ff1a43;
-}
-
-@keyframes fadeInScale {
-    from { opacity: 0; transform: scale(0.5); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* --- Responsive Mobile --- */
-@media (max-width: 600px) {
-    .video-background video {
-        object-fit: cover; 
-    }
-    .paragraph {
-        max-width: 90%;
-        min-height: 200px;
-        margin-bottom: 100px; /* Espace vital sur petit écran */
-    }
-    .btn-gang {
-        bottom: 15px;
-        right: 15px;
-        padding: 10px 15px;
-        font-size: 0.8rem;
-    }
-    .dancing-gif {
-        width: 120px; /* Taille optimale pour ne pas gêner la lecture */
-        bottom: 10px;
-        left: 10px;
-    }
-}/* --- Variables et Reset --- */
-:root {
-    --text-color: #fff;
-    --shadow-color: rgba(0, 0, 0, 0.6);
-    --primary-love: #ff4d6d;
-    --gang-color: #2b2d42;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body, html {
-    height: 100%;
-    width: 100%;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    overflow: hidden;
-    position: relative;
-    background-color: transparent; 
-}
-
-/* --- Vidéo de fond --- */
-.video-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: -1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #000;
-}
-
-.video-background video {
-    height: 100%;
-    width: 100%;
-    object-fit: cover; 
-    position: absolute;
-    top: 0;
-    left: 0;
-    filter: brightness(0.6) blur(0px); 
-    z-index: 2;
-    display: block;
-}
-
-.video-background::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('fallback-background.png');
-    background-size: cover;
-    background-position: center;
-    filter: blur(30px) brightness(0.3);
-    z-index: 1; 
-}
-
-/* --- Superposition du Contenu --- */
-.content-overlay {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    width: 100%;
-    padding: 20px;
-    text-align: center;
-    color: var(--text-color);
-    pointer-events: none;
-}
-
-.main-title, .paragraph, .dancing-gif, .btn-gang {
-    pointer-events: auto;
-}
-
-/* --- Titre Principal --- */
-.main-title {
-    font-family: 'Dancing Script', cursive;
-    font-size: clamp(3rem, 12vw, 6rem);
-    font-weight: 700;
-    text-shadow: 4px 4px 10px var(--shadow-color);
-    margin-bottom: 20px;
-    opacity: 0;
-    animation: slideInFromTop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    animation-delay: 0.5s;
-}
-
-@keyframes slideInFromTop {
-    from { opacity: 0; transform: translateY(-50px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* --- Paragraphe (Correction pour ne pas être caché) --- */
-.paragraph {
-    font-size: clamp(1rem, 4.2vw, 1.25rem);
-    width: 100%;
-    max-width: 420px;
-    line-height: 1.6;
-    text-shadow: 2px 2px 5px var(--shadow-color);
-    background: rgba(0, 0, 0, 0.45);
-    padding: 25px;
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    margin-bottom: 60px; /* Augmenté pour laisser de la place au GIF en dessous */
-    min-height: 180px; 
-    border-left: 4px solid var(--primary-love);
-    text-align: left;
-    position: relative;
-    z-index: 11; /* Priorité sur le GIF */
-}
-
-/* --- GIF qui danse --- */
-.dancing-gif {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
-    width: clamp(110px, 22vw, 180px); /* Légèrement réduit pour libérer de l'espace */
-    height: auto;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 1.5s; 
-    z-index: 5; /* Passe derrière le texte si collision */
-}
-
-/* --- BOUTON GANG --- */
-.btn-gang {
-    position: absolute;
-    bottom: 30px;
-    right: 20px;
-    background: var(--primary-love);
-    color: white;
-    text-decoration: none;
-    padding: 12px 20px;
-    border-radius: 50px;
-    font-weight: bold;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    transition: all 0.3s ease;
-    border: 2px solid rgba(255,255,255,0.2);
-    opacity: 0;
-    animation: fadeInScale 0.8s ease-out forwards;
-    animation-delay: 2s;
-    z-index: 12;
-}
-
-.btn-gang:hover {
-    transform: scale(1.1);
-    background: #ff1a43;
-}
-
-@keyframes fadeInScale {
-    from { opacity: 0; transform: scale(0.5); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* --- Responsive Mobile --- */
-@media (max-width: 600px) {
-    .video-background video {
-        object-fit: cover; 
-    }
-    .paragraph {
-        max-width: 90%;
-        min-height: 200px;
-        margin-bottom: 100px; /* Espace vital sur petit écran */
-    }
-    .btn-gang {
-        bottom: 15px;
-        right: 15px;
-        padding: 10px 15px;
-        font-size: 0.8rem;
-    }
-    .dancing-gif {
-        width: 120px; /* Taille optimale pour ne pas gêner la lecture */
+        width: 100px;
         bottom: 10px;
         left: 10px;
     }
